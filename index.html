@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UM Spa · A Private Flower-Fairy House in Philadelphia</title>
@@ -19,6 +18,7 @@
     color: var(--text);
     line-height: 1.6;
     font-size: 16px;
+    padding-bottom: 80px;
   }
   .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
   header {
@@ -110,13 +110,19 @@
   }
   .girl-card {
     text-align: center;
+    position: relative;
+  }
+  .img-wrap {
+    position: relative;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    overflow: hidden;
   }
   .girl-card img {
     width: 100%;
     height: 320px;
     object-fit: cover;
-    border-radius: 6px;
-    margin-bottom: 10px;
+    display: block;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   }
   .girl-card h4 { font-size: 18px; font-weight: normal; margin-bottom: 4px; }
@@ -170,9 +176,81 @@
     font-size: 14px;
     line-height: 1.7;
   }
+
+  /* ===== 编辑模式专属样式 ===== */
+  body.is-editing .garden-editable {
+    outline: 1px dashed #2d5a5a;
+    border-radius: 4px;
+    padding: 2px 4px;
+  }
+  body.is-editing .garden-editable:focus {
+    outline: 2px solid #2d5a5a;
+    background: #eef5f5;
+  }
+  body.is-editing .img-wrap { cursor: pointer; }
+  .img-tip {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 58, 58, 0.55);
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, sans-serif;
+    font-size: 14px;
+    pointer-events: none;
+  }
+  body.is-editing .img-wrap:hover .img-tip { display: flex; }
+
+  .delete-btn {
+    display: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    background: rgba(220, 38, 38, 0.9);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-family: -apple-system, sans-serif;
+    cursor: pointer;
+  }
+  body.is-editing .delete-btn { display: block; }
+
+  .edit-toolbar {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a3a3a;
+    padding: 10px 16px;
+    border-radius: 999px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    z-index: 999;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .edit-toolbar button {
+    background: #2d5a5a;
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .edit-toolbar button:hover { background: #3b7373; }
+  .edit-toolbar button.active-btn { background: #d97706; }
+  .edit-toolbar button.save-btn { background: #059669; }
 </style>
 </head>
-<body>
+<body class="">
 <header>
   <div class="logo">UM Spa</div>
   <div class="contact-bar">
@@ -189,7 +267,7 @@
 </section>
 
 <section class="container">
-  <h2>Offerings & Fare</h2>
+  <h2>Offerings &amp; Fare</h2>
   <p style="text-align:center; max-width:640px; margin:0 auto 30px; color:#5a7a7a;">Three ways to be looked after. Each visit includes massage and a shower ritual. The longer hour opens into a more playful, bare menu. Prices are the full fare for what is listed — no hidden add-on for the service itself.</p>
   <div class="offerings">
     <div class="card">
@@ -234,91 +312,100 @@
   </div>
 </section>
 
-<section class="container">
+<section class="container" id="garden-section">
   <h2>The Garden</h2>
   <p style="text-align:center; max-width:640px; margin:0 auto 30px; color:#5a7a7a;">A few faces from the house, dressed for the hour. Who is in bloom changes with the shift — call and we will tell you who is here tonight. Photos are a mood, not a promise of one attendant.</p>
-  <div class="gallery">
+  <div class="gallery" id="garden-gallery">
     <!-- Asian (kept) -->
     <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1792769088848_lQDPJxo9YFCOf1HNBK7NA8CwupcALVvyensKq2yHSEBrAA_960_1198.jpg" alt="Asian girl 23">
-      <h4>Asian</h4>
-      <p>23 years · Available</p>
+      
+      <div class="img-wrap">
+        <img src="https://img.dingliuads.com/file/1792769088848_lQDPJxo9YFCOf1HNBK7NA8CwupcALVvyensKq2yHSEBrAA_960_1198.jpg" alt="Asian girl 23" onerror="handleImgError(this)">
+        
+      </div>
+      <h4 class="garden-editable">Asian</h4>
+      <p class="garden-editable">23 years · Available</p>
     </div>
     <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1792769100290_lQDPKGRZzeyhL9HNBOjNA8Cw3rCivH1rfc0Kq2yKM1xdAA_960_1256.jpg" alt="Asian girl 23">
-      <h4>Asian</h4>
-      <p>23 years · Available</p>
+      
+      <div class="img-wrap">
+        <img src="https://img.dingliuads.com/file/1792769100290_lQDPKGRZzeyhL9HNBOjNA8Cw3rCivH1rfc0Kq2yKM1xdAA_960_1256.jpg" alt="Asian girl 23" onerror="handleImgError(this)">
+        
+      </div>
+      <h4 class="garden-editable">Asian</h4>
+      <p class="garden-editable">23 years · Available</p>
     </div>
 
     <!-- Katrina 22 Latina -->
-    <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1795284459175_lQDPJxwef7GiKiXNBX_NBGuwaxtu195x_M0K0ThZeXT1AA_1131_1407.jpg" alt="Katrina 22 Latina">
-      <h4>Katrina</h4>
-      <p>22 years · Latina · Available</p>
-    </div>
-    <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1795284472145_lQDPKHOGQceBDSXNBZ_NBIqwGvjBNqV40_YK0ThcALSAAA_1162_1439.jpg" alt="Katrina 22 Latina">
-      <h4>Katrina</h4>
-      <p>22 years · Latina · Available</p>
-    </div>
-    <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1795284474127_lQDPJwvzY1gDzKXNBEjNA1Kw7xj0MtW6TvYK0ThfFH7VAA_850_1096.jpg" alt="Katrina 22 Latina">
-      <h4>Katrina</h4>
-      <p>22 years · Latina · Available</p>
-    </div>
+    
+    
+    
 
     <!-- Coco 23 Korean -->
-    <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1795284518046_lQDPKHlJdQoBQaXNBqvNBQCwUA4465pzpzYK0ThkSpIhAA_1280_1707.jpg" alt="Coco 23 Korean">
-      <h4>Coco</h4>
-      <p>23 years · Korean · Available</p>
-    </div>
-    <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1795284523539_lQDPJwJnk2IjkiXNBqvNBQCwDFeTW8c-WgYK0ThobV1NAA_1280_1707.jpg" alt="Coco 23 Korean">
-      <h4>Coco</h4>
-      <p>23 years · Korean · Available</p>
-    </div>
+    
+    
 
     <!-- Colombia 23 Latina (new) -->
     <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1795963883701_lQDPKGmJqrLeWqXNBSDNBK-wAmQ4boPvI54K2nb5kqTEAA_1199_1312.jpg" alt="Colombia 23 Latina">
-      <h4>Colombia</h4>
-      <p>23 years · Latina · Available</p>
+      
+      <div class="img-wrap">
+        <img src="https://img.dingliuads.com/file/1795963883701_lQDPKGmJqrLeWqXNBSDNBK-wAmQ4boPvI54K2nb5kqTEAA_1199_1312.jpg" alt="Colombia 23 Latina" onerror="handleImgError(this)">
+        
+      </div>
+      <h4 class="garden-editable">Colombia</h4>
+      <p class="garden-editable">23 years · Latina · Available</p>
     </div>
     <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1795963945534_lQDPJxGZfCgLXaXNBajNBD6wxyCJVNEhmGAK2nb8pgDWAA_1086_1448.jpg" alt="Colombia 23 Latina">
-      <h4>Colombia</h4>
-      <p>23 years · Latina · Available</p>
+      
+      <div class="img-wrap">
+        <img src="https://img.dingliuads.com/file/1795963945534_lQDPJxGZfCgLXaXNBajNBD6wxyCJVNEhmGAK2nb8pgDWAA_1086_1448.jpg" alt="Colombia 23 Latina" onerror="handleImgError(this)">
+        
+      </div>
+      <h4 class="garden-editable">Colombia</h4>
+      <p class="garden-editable">23 years · Latina · Available</p>
     </div>
     <div class="girl-card">
-      <img src="https://img.dingliuads.com/file/1795963899465_lQDPJxlqX6RugKXNBajNBD6wwe235-uONn0K2nb_tp6mAA_1086_1448.jpg" alt="Colombia 23 Latina">
-      <h4>Colombia</h4>
-      <p>23 years · Latina · Available</p>
+      
+      <div class="img-wrap">
+        <img src="https://img.dingliuads.com/file/1795963899465_lQDPJxlqX6RugKXNBajNBD6wwe235-uONn0K2nb_tp6mAA_1086_1448.jpg" alt="Colombia 23 Latina" onerror="handleImgError(this)">
+        
+      </div>
+      <h4 class="garden-editable">Colombia</h4>
+      <p class="garden-editable">23 years · Latina · Available</p>
     </div>
 
     <!-- Alicia 22 -->
-    <div class="girl-card">
-      <img src="alicia1.jpg" alt="Alicia 22">
-      <h4>Alicia</h4>
-      <p>22 years · Latina · Available</p>
-    </div>
-    <div class="girl-card">
-      <img src="alicia2.jpg" alt="Alicia 22">
-      <h4>Alicia</h4>
-      <p>22 years · Latina · Available</p>
-    </div>
+    
+    
+
     <!-- Tatiana 22 -->
-    <div class="girl-card">
-      <img src="tatiana1.webp" alt="Tatiana 22">
-      <h4>Tatiana</h4>
-      <p>22 years · Latina · Available</p>
-    </div>
-    <div class="girl-card">
-      <img src="tatiana2.webp" alt="Tatiana 22">
-      <h4>Tatiana</h4>
-      <p>22 years · Latina · Available</p>
-    </div>
-  </div>
+    
+    
+  <div class="girl-card">
+      
+      <div class="img-wrap">
+        <img src="https://img.dingliuads.com/file/1796575263516_lQDPJv-OKTx6FDHNBqvNBQCw388QbUcKmOgK49b9ZqWfAA_1280_1707.jpg" alt="New attendant" onerror="handleImgError(this)">
+        
+      </div>
+      <h4 class="garden-editable">Coco</h4>
+      <p class="garden-editable">22 years · Korea· Available</p>
+    </div><div class="girl-card">
+      
+      <div class="img-wrap">
+        <img src="https://img.dingliuads.com/file/1796575258455_lQDPKcpSfaAnRTHNBqvNBQCw-c8u34Dw7lcK49b9Zh0AAA_1280_1707.jpg" alt="New attendant" onerror="handleImgError(this)">
+        
+      </div>
+      <h4 class="garden-editable">Coco</h4>
+      <p class="garden-editable">22 years ·Korea· Available</p>
+    </div><div class="girl-card">
+      
+      <div class="img-wrap">
+        <img src="https://img.dingliuads.com/file/1796575383957_lQDPJxlrSFJxFDHNCtHNBQCwQv89ye08deUK49b9a0f-AA_1280_2769.jpg" alt="New attendant" onerror="handleImgError(this)">
+        
+      </div>
+      <h4 class="garden-editable">Anna</h4>
+      <p class="garden-editable">19 years · Gem· Available</p>
+    </div></div>
   <p class="note">Who is in bloom changes with the shift — call and we will tell you who is here tonight.</p>
 </section>
 
@@ -364,5 +451,10 @@
   </div>
   <p style="margin-top:20px;">© 2026 UM Spa. All rights reserved.</p>
 </footer>
-</body>
-</html>
+
+<!-- 底部编辑工具栏 -->
+
+
+
+
+</body></html>
